@@ -1,5 +1,5 @@
 # liepa-3d-mandelbrot
-Python experiments with 3D Mandelbrot-style squaring rules, and the water colors and ripple rings they produce. Code for a dev.to series.
+Python experiments with 3D Mandelbrot-style squaring rules, and the water colors, ripple rings and splashes they produce. Code for a dev.to series.
 
 ![The 3D set as a solid body with a quarter cut out](python/output/mandel3d_solid.png)
 
@@ -12,6 +12,7 @@ The drafts of the series are in `posts/`. Each one names the scripts behind its 
 | 1 | [Why there is no 3D Mandelbrot set, and what happens when you build one anyway](posts/01-why-there-is-no-3d-mandelbrot-set.md) | `mandel3d_slices.py`, `mandel3d_solid.py`, `mandel3d_spheres.py` |
 | 2 | [Measuring how good a 3D squaring rule is](posts/02-measuring-a-3d-squaring-rule.md) | `mandel3d_checks.py`, `mandel3d_options.py`, `mandel3d_zoom.py`, `mandel3d_yz_compare.py` |
 | 3 | [Water colors and paddle ripples from a 3D fractal](posts/03-water-colors-and-paddle-ripples.md) | `mandel3d_water.py`, `mandel3d_ripple.py`, `mandel3d_ripple_gif.py` |
+| 4 | [A splash from a 3D fractal: droplets that grow, glide and turn](posts/04-a-splash-from-a-3d-fractal.md) | the nine `mandel3d_droplets*.py` scripts |
 
 ## The idea in short
 
@@ -31,7 +32,7 @@ a, b, c = (a*a - b*b - c*c + c1,
 
 ## Run
 
-The scripts need Python 3 with `numpy` and `matplotlib`. The animation script also needs `pillow`.
+The scripts need Python 3 with `numpy` and `matplotlib`. The animation scripts also need `pillow`.
 
     pip install numpy matplotlib pillow
     python python/mandel3d_water.py
@@ -39,7 +40,7 @@ The scripts need Python 3 with `numpy` and `matplotlib`. The animation script al
 - Each script saves its picture into `python/output/` and then opens it in a window.
 - Each script stands alone. No script imports another.
 - The settings are at the top of each script, in capitals.
-- Each script took 2 to 7 seconds on a two-core machine.
+- The picture scripts took 2 to 7 seconds on a two-core machine. A script that makes several animations took 15 to 45 seconds.
 
 ## The scripts
 
@@ -55,6 +56,17 @@ The scripts need Python 3 with `numpy` and `matplotlib`. The animation script al
 | `mandel3d_water.py` | `z² = −x − 0.3y`, `yz = 0.15z` | Three views in the water palette, with smooth coloring |
 | `mandel3d_ripple.py` | same | Fourteen cross-sections as `c1` slides from 0.42 to −1.25 |
 | `mandel3d_ripple_gif.py` | same | The ring as an animation, `c1` from 0.46 to 0.24 |
+| `mandel3d_droplets.py` | same | The first 20 steps of a sequence as droplets: one point, and a cloud of 150 points |
+| `mandel3d_droplets_gif.py` | same | The cloud as an animation while `c` slides to the rim |
+| `mandel3d_droplets_variants.py` | same | Ten animations of the sliding cloud with different settings |
+| `mandel3d_droplets_outside.py` | same | Droplets of points outside the set, and how long they stay |
+| `mandel3d_droplets_rings.py` | same | Six animations where the cloud is a ring |
+| `mandel3d_droplets_swap.py` | same | Six animations where `c` stays and the cloud changes |
+| `mandel3d_droplets_grow.py` | same | Six animations that grow from 100 droplets to about 2,400 |
+| `mandel3d_droplets_one.py` | same | Six growing animations with one body, not three |
+| `mandel3d_droplets_splash.py` | same | Six splash animations: own speeds, own step counts, gliding, a turning view |
+
+The `mandel3d_surface*.py` and `mandel3d_trees*.py` scripts are later experiments that are not in a post yet.
 
 To try another rule, change the three lines inside the loop of a script. To measure it, add one line to `mandel3d_checks.py`:
 
