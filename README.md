@@ -13,6 +13,9 @@ The drafts of the series are in `posts/`. Each one names the scripts behind its 
 | 2 | [Measuring how good a 3D squaring rule is](posts/02-measuring-a-3d-squaring-rule.md) | `mandel3d_checks.py`, `mandel3d_options.py`, `mandel3d_zoom.py`, `mandel3d_yz_compare.py` |
 | 3 | [Water colors and paddle ripples from a 3D fractal](posts/03-water-colors-and-paddle-ripples.md) | `mandel3d_water.py`, `mandel3d_ripple.py`, `mandel3d_ripple_gif.py` |
 | 4 | [A splash from a 3D fractal: droplets that grow, glide and turn](posts/04-a-splash-from-a-3d-fractal.md) | the nine `mandel3d_droplets*.py` scripts |
+| 5 | [From Python GIFs to a browser game: fly a drone through a 3D fractal by touch typing](posts/05-a-drone-game-inside-a-3d-fractal.md) | `mandel3d_droplets_rings.py`, `mandel3d_droplets_splash.py`, `mandel3d_ripple_gif.py`, `mandel3d_surface_follow.py`, `mandel3d_surface_cost.py` |
+
+The game of post 5 is [Liepa Drone on itch.io](https://kargut.itch.io/liepa-drone). The pictures of that post are in `posts/images/`.
 
 ## The idea in short
 
@@ -66,7 +69,7 @@ The scripts need Python 3 with `numpy` and `matplotlib`. The animation scripts a
 | `mandel3d_droplets_one.py` | same | Six growing animations with one body, not three |
 | `mandel3d_droplets_splash.py` | same | Six splash animations: own speeds, own step counts, gliding, a turning view |
 
-The `mandel3d_surface*.py` and `mandel3d_trees*.py` scripts are later experiments that are not in a post yet.
+The `mandel3d_surface*.py` scripts led to the hills of the game in post 5. The `mandel3d_trees*.py` scripts are later experiments that are not in a post yet.
 
 To try another rule, change the three lines inside the loop of a script. To measure it, add one line to `mandel3d_checks.py`:
 
