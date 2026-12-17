@@ -68,8 +68,10 @@ The scripts need Python 3 with `numpy` and `matplotlib`. The animation scripts a
 | `mandel3d_droplets_grow.py` | same | Six animations that grow from 100 droplets to about 2,400 |
 | `mandel3d_droplets_one.py` | same | Six growing animations with one body, not three |
 | `mandel3d_droplets_splash.py` | same | Six splash animations: own speeds, own step counts, gliding, a turning view |
+| `mandel3d_truck_bridge.py` | same | One dying cloud laid on a truck and on a bridge, six framings |
+| `mandel3d_julia_truck.py` | same | Six Julia sets, each laid on a truck and a bridge in one frame |
 
-The `mandel3d_surface*.py` scripts led to the hills of the game in post 5. The `mandel3d_trees*.py` scripts are later experiments that are not in a post yet.
+The `mandel3d_surface*.py` scripts led to the hills of the game in post 5. The `mandel3d_trees*.py` scripts are later experiments that are not in a post yet. The truck, bridge and missile search is in [docs/truck-and-bridge-effects.md](docs/truck-and-bridge-effects.md). It is not in a post yet.
 
 To try another rule, change the three lines inside the loop of a script. To measure it, add one line to `mandel3d_checks.py`:
 
