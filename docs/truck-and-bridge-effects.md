@@ -1,6 +1,6 @@
 # Hits on trucks and bridges
 
-Notes for the next course of Liepa Drone. The five posts and the gate course are finished work. This file is the later search for blasts, smoke and the air around a missile, and the tests already run. It is not a post yet.
+Notes for the next course of Liepa Drone. The five posts and the gate course are finished work. This file is the later search for blasts, smoke and the air around a missile, and the tests already run. The hundred trials at the end look past those tests. It is not a post yet.
 
 The game code is in `liepa-drone`. These pictures stay in this repository. Each script stands alone. The settings are at the top, in capitals. Pictures go to `python/output/`.
 
@@ -302,3 +302,51 @@ Eight puffs, stations 3.6 m apart, meet. At 0.5 s the body is 25.3 m long, 0.60 
 The 1.0 m stack and the eight-puff row can share one picture when the stack is placed on the truck and the row is placed on the bridge. At 40 m, at 0.5 s and at 3 s, the truck is that 2.4 m column with its median inside, and the bridge is the 25 m sheet, 0.6 m high, median on the deck. A column on all 51 frames, and a low sheet on all 51. 1980 points are drawn.
 
 The larger truck smoke is the stack. A metre between the three puffs fills the box and stays a column for the whole three seconds. At 2.2 m the column is about 4.6 m high and the median is still the middle puff, inside the box. Depth 0.80 does make a single puff taller, median just above the roof, and that same puff leaves the side of the bridge deck. The larger bridge smoke is the eight seated puffs, drawn with the soft marks. One puff can be stretched by replacing 24 points, out to about 12 m, and it stays a low sheet on every frame. Replacing 48 reaches about 22 m. That one overruns the deck, hangs past one end of the scar, and rises above 1 m on 12 of the frames.
+
+## One hundred trials
+
+Script: `python/mandel3d_search.py`. Pictures: `mandel3d_search_001.gif` to `_100.gif`, and `mandel3d_search_sheet.png`. The log is `python/output/mandel3d_search.txt`.
+
+Twenty trials in each of five searches. The rule is the same one. The radii, the depths, the angles, the values of `c1`, and the way a cloud is kept alive are the ones the earlier pictures did not use. A strike is a thin step of the orbit, laid along the shot, at least 18 m long and at most 5.5 m across, meeting the truck within 0.5 m. A blast is a fat cloud on the truck that grows by 2.5 from its smallest spread and reaches 8 m by step 8, with the median still within 12 m. A burst has lost half its points and still covers 12 m to 70 m of the span. Smoke is a column or a low sheet, the same tests as the smoke pictures. A flame stands up in one frame and its low end sits in the truck.
+
+Eight strikes, thirteen blasts, six flames. No burst. No smoke.
+
+| GIF | Reading | What it is |
+|---|---|---|
+| 001 | strike | Ring radius 0.20, step 13. 35.2 m by 2.1 m, gap 0.26 m. |
+| 003 | strike | Ring radius 0.35, step 11. 31.2 m by 5.4 m, meets the truck. |
+| 007 | strike | Depth 0.90, step 7. 34.8 m by 4.2 m, meets the truck. |
+| 008 | strike | Depth 0.95, step 7. 34.4 m by 3.7 m, meets the truck. |
+| 009 | strike | Depth 1.04, step 7. 33.5 m by 4.0 m, meets the truck. |
+| 012 | strike | Angle 1.00, step 10. 32.7 m by 5.4 m, meets the truck. |
+| 014 | strike | Angle 2.20, step 7. 34.7 m by 4.3 m, meets the truck. |
+| 015 | strike | `c1 = -0.08`, step 6. 34.1 m by 2.3 m, meets the truck. The arc hooks. |
+| 025 | blast | Ball at `c`, depth 1.20. Spread 15.4 m at step 6, median 5.6 m out. |
+| 026 | blast | Ball at `c`, depth 1.40. Spread 15.0 m at step 3, median 8.5 m out. |
+| 027 | blast | Ball at `c`, depth 1.60. Spread 184 m. The picture is a thin spray. |
+| 029 | blast | Shell radius 0.12, depth 1.30. Spread 78 m, median 2.4 m out. |
+| 030 | blast | Shell radius 0.22, depth 1.30. Spread 46 m, median 7.7 m out. |
+| 031 | blast | Shell radius 0.35, depth 1.45. Spread 36 m at step 3, median 1.1 m out. |
+| 032 | blast | Shell radius 0.50, depth 1.45. Spread 24 m at step 4, median 1.8 m out. |
+| 033 | blast | Three-body ball at `c`, depth 1.25. Spread 127 m, median 11.9 m out. |
+| 036 | blast | Disc at `c`, depth 1.25. Spread 81 m, median 4.1 m out. |
+| 037 | blast | Disc at `c`, depth 1.55. Spread 46 m, median 10.5 m out. |
+| 038 | blast | Cross at `c`, depth 1.45. Spread 51 m, median 8.9 m out. |
+| 039 | blast | Spiral at `c`, depth 1.40. Spread 39 m, median 4.2 m out. |
+| 040 | blast | Two balls at `c`, depth 1.50. Spread 167 m, median 12.0 m out. |
+| 087 | flame | Period-3 trail, `c1 = -0.08`. Three puffs, 3.6 m high. |
+| 088 | flame | Period-3 trail, `c1 = -0.12`. 4.3 m high. |
+| 089 | flame | Period-3 trail, `c1 = -0.15`. 3.8 m high. |
+| 090 | flame | Period-3 trail, `c1 = -0.19`. 4.0 m high. |
+| 091 | flame | Column of depths 0.35 to 1.05. 5.5 m high, 0.3 m long, 0.7 m wide. |
+| 100 | flame | Spiral on the period-3, with the trail. 4.0 m high. |
+
+The strikes worth keeping are 001 and 015. Both are thinner than the old bow, which was 3.9 m across. 001 is a clean bolt, 2.1 m across, from a ring of radius 0.20. 015 hooks, 2.3 m across, at `c1 = -0.08`. The ring outside at depth 1.10 is thinner still, 1.9 m across, and its tip stops 0.58 m short of the truck. The wide ring of radius 0.60 meets the truck and is 6.3 m across, just past the 5.5 m cut. A line and eight spokes do not open into a bolt that reaches the truck. Step 0 of a line is the line that was drawn, so it is not counted.
+
+A ball started at the origin collapses and does not blow up while its median is still on the truck. The blast has to start at `c`. The pictures that still sit on the truck are the ball at depth 1.20 (025, a cloud about 15 m across) and the shells of radius 0.35 and 0.50 at depth 1.45 (031 and 032). Past that the spread runs to 50 m, 80 m, 180 m. The median can remain near the box while the droplets have left the frame.
+
+None of the twenty bridge clouds dies on the span. At step 17 the ball at `c1 = -0.22` is still 26.9 m by 2.0 m, with 150 of 160 points in the picture. It covers the deck and it has not burst. Three clouds do leave: the three-body ball at depth 1.15, the three-body ring, and the left-side ball at depth 1.15, at 225 m, 134 m and 201 m. Deeper inside, the points shrink to a dot. The seated burst already measured is still the one that dies on the deck.
+
+None of the twenty smokes is a column, and neither bridge birth is a low sheet. A sheet at depth 0.20 falls toward the dot: spread 0.36 m at the last frame. At depth 0.88 the body is 4.3 m long, 0.58 m high and 2.2 m wide, a flat cloud in the truck. The bridge sheet at angle 1.40 ends 10.5 m long and 2.4 m high. The wide birth ends 5.8 m high. The column and the low sheet already measured come from the sheet at depth 0.60, and from copies of that sheet. These other births lie down or climb.
+
+The flame to take is 091. Depths from 0.35 to 1.05 are laid up the truck, one scale, so the deep end is the base and the shallow end is the tip. The tongue is 5.5 m high, 0.3 m long and 0.7 m wide. The base is dark and the tip is bright. Every point is still finite, so the tongue holds. A wider span of depths, up to 1.25 or 1.45 or 1.60, blows the crown out to 14–27 m and the shape stops being a tongue. The period-3 set near `c1 = -0.1` is a spark that jumps between three stations. One frame of it is a dot under a metre across. Drawn with the two stations it just left, it is three puffs, 3.6 m to 4.3 m high, the bright one in the truck and two above the roof. That is a flicker. The column is the flame.
