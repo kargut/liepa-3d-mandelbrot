@@ -34,7 +34,7 @@ a, b, z = (a*a - b*b - z*z + c1,
 
 ## What was going to be tested
 
-Three experiments, in this order. The first two have been run. The third has not. The missile arc reads as a strike, and the pictures after test 3 search for that strike.
+Three experiments, in this order. All three have been run. The missile arc reads as a strike, and the pictures after test 3 search for that strike.
 
 1. **One death, two layouts.** The same cloud just outside the rim, laid as a truck and as a band on a deck. Does one read as a truck hit and the other as a span hit?
 2. **The missile.** A short-lived shape at the drone (the launch), a line along the shot (the trail), and a small mark where a miss meets the ground or the deck.
@@ -227,6 +227,78 @@ The length is free, so the cloud still walks. At step 3 the median is 19.5 m alo
 
 The half-gone cloud can sit on the deck and still cover 26 m of the span, 1.3 m high. Bringing the height down is not enough: the width has to come in too. Held at step 14, that is a mark on the scar. The next step carries it off the end.
 
-## Still open
+## Smoke that stays on the wreck
 
-Smoke that hangs, the third experiment above, has not been run.
+Script: `python/mandel3d_smoke.py`. Pictures: `mandel3d_smoke_01.gif` to `_06.gif`.
+
+The set is Julia set 01. `c1 = 0`, depth 0.60, rim 0.635, `c ≈ (0, 0.315, 0.215)`. All 180 points stay finite. After 200 steps with nothing replaced, 180 are still there. The ball of that set is the dot, already measured, 1.29 m from the truck centre. This cloud is a sheet in the same set, 0.70 along the rim direction and 0.16 along x. Its half-widths are 0.563, 0.126 and 0.000. The thin axis keeps the long axis's scale. On the truck the sheet stands up in the 6 × 2 × 2.5 m box. On the bridge it lies on the deck, so the thin axis is the height.
+
+Left alone, the sheet is the dot as well. The spread is 3.0 m at the start, 0.36 m at step 5 and 0.09 m at step 9. By step 18 it is a point. Replacing points is what keeps it from settling. Each frame, 10 points go back onto that same birth sheet.
+
+A column is taller than it is long and taller than it is wide, and the median is in the truck box. A low sheet is under 1 m high, the median is above the deck, and the median's place along the span is still on the 30 m scar. A spread under 0.5 m would be the dot.
+
+The short pictures are 0.50 s, ten frames of 50 ms. The long pictures are 3.00 s, sixty frames of 50 ms. A GIF stores its delay in hundredths of a second, and 50 ms is five of them. 0.5 s is the tenth frame. The cloud is the same in every picture. Only the camera and the length change.
+
+| GIF | Frame | Life |
+|---|---|---|
+| 01 | Truck column from 15 m | 0.50 s |
+| 02 | The same column from 15 m | 3.00 s |
+| 03 | Truck column from 40 m | 3.00 s |
+| 04 | Bridge sheet from 40 m | 0.50 s |
+| 05 | The same sheet from 40 m | 3.00 s |
+| 06 | Truck and bridge from 40 m | 3.00 s |
+
+180 points are drawn in every frame. 10 are replaced each frame.
+
+At 0.5 s the truck spread is 0.79 m, the body 0.73 m long, 1.74 m high and 0.13 m wide. The median is 1.92 m from the centre, inside the box, 0.37 m under the roof. That frame is still a column. The bridge is 3.6 m long, 0.64 m high and 2.8 m wide. 161 of the 180 points sit in the scar. The median is 0.43 m above where the sheet began, 8.5 m along the span and 0.65 m above the deck, 1.4 m across. That frame is still a low sheet.
+
+At 3.00 s the truck spread is 0.89 m, the body 0.66 m long, 1.26 m high and 0.11 m wide. The median is 1.91 m from the centre, inside, 0.40 m under the roof. Still a column. The bridge is 3.3 m long, 0.57 m high and 2.0 m wide. 168 points sit in the scar. The median is 0.42 m above where the sheet began, 8.5 m along the span and 0.64 m above the deck, 1.4 m across. Still a low sheet.
+
+The sheet is about 0.6 m high, the order of the 0.45 m thin sheet. It is not a 3 m slab, and it is not the 18 m climb of Julia set 06. Nine frames in the three seconds are a little longer than they are tall. On those frames the spread stays above 0.6 m, so none of them is the dot, and the sheet stays on the deck through all sixty.
+
+From 15 m the column is a plume in the box, up through the roof line. From 40 m it is a small mark on the truck. The bridge mark is a few metres of the 30 m scar, low on the deck, and it is still there at 3 s. At 0.5 s, when the next shot is ready, both are already that shape.
+
+Julia set 04 dies. Julia set 06 keeps about 140 points, and on the bridge it climbs to about 18 m. Julia set 01 is the long-life cloud: the points stay finite. The ball of it is the hit. The sheet, with 10 points replaced each frame, is the smoke.
+
+## Twelve trials at a larger smoke
+
+Script: `python/mandel3d_smoke_body.py`. Pictures: `mandel3d_smoke_body_01.gif` to `_12.gif`.
+
+The puff above is about 1.5 m high on the truck and about 3.5 m long on the bridge. These twelve pictures try to make a larger body. They are smoke alone. Each one is 3.00 s, sixty frames of 50 ms. A GIF stores its delay in hundredths of a second, and 50 ms is five of them. 0.5 s is the tenth frame.
+
+The set is still Julia set 01, the same sheet, 0.70 along the rim and 0.16 along x, and the same fit. Depth 0.60 has `c ≈ (0, 0.315, 0.215)`. Depth 0.80 has `c ≈ (0, 0.419, 0.287)`. With nothing replaced, both depths keep all 180 points through 200 steps.
+
+A column is taller than it is long and taller than it is wide, the spread is at least 0.5 m, and the median is in the truck box, or the footprint is over the truck and the median is at or above the roof. A low sheet is under 1 m high, the median is above the deck, and the median is on the scar along the span and across the deck. A median past the side of the 4 m deck has left the wreck.
+
+| GIF | Trial | View |
+|---|---|---|
+| 01 | 24 points replaced, one puff | Truck from 15 m |
+| 02 | The same cloud | Bridge from 40 m |
+| 03 | 48 points replaced, one puff | Bridge from 40 m |
+| 04 | Depth 0.80, 10 replaced, one puff | Truck from 15 m |
+| 05 | The same cloud | Bridge from 40 m |
+| 06 | Three puffs stacked 1.0 m apart, 10 replaced in each | Truck from 15 m |
+| 07 | Three puffs stacked 2.2 m apart | Truck from 15 m |
+| 08 | Five puffs, stations 6 m apart | Bridge from 40 m |
+| 09 | Eight puffs, stations 3.6 m apart | Bridge from 40 m |
+| 10 | Those eight, drawn as 1.6 m marks at opacity 0.28 | Bridge from 40 m |
+| 11 | Those eight, a face kept only when every edge is under 2 m | Bridge from 40 m |
+| 12 | The 1.0 m stack and the eight-puff row, placed apart | Both from 40 m |
+
+Replacing 24 points each frame keeps the bridge a low sheet and makes it longer. At 0.5 s it is 12.7 m long, 0.66 m high and 2.7 m wide, with 149 of the 180 points in the scar. The median is 8.5 m along the span, 0.63 m above the deck and 1.4 m across. At 3 s it is 11.7 m long, 0.69 m high and 3.0 m wide, 154 points in the scar, and the median has stayed put. It is a low sheet on all 51 frames from 0.5 s on. On the truck those same points are 2.55 m long and 1.68 m high at 0.5 s, and 2.34 m long and 1.85 m high at 3 s. The spread is 1.68 m, then 1.90 m. The median stays inside, 0.40 m under the roof. That passes as a column on 4 of the 51 frames.
+
+Replacing 48 points lengthens the bridge further. At 0.5 s it is 19.8 m long, 0.88 m high and 4.5 m wide, 143 points in the scar. The median is 8.5 m along, 0.48 m above the deck and 1.1 m across. At 3 s it is 21.9 m long, 0.87 m high and 3.9 m wide, 145 points in the scar, the median still 8.5 m along and now 1.4 m across. The 4.5 m width overruns the deck, and a body that long, sitting 8.5 m toward one end, hangs past that end of the scar. The height stays under 1 m on 39 of the 51 frames. On the truck the same cloud is 3.97 m long and 2.83 m high at 0.5 s, and 4.38 m long and 2.45 m high at 3 s. A column on none of those frames.
+
+Depth 0.80, still with 10 points replaced, is a taller column from one puff. At 0.5 s the spread is 1.50 m, the body 1.50 m long, 2.45 m high and 0.19 m wide. The median is 0.32 m above the roof and 2.03 m toward one end, and the footprint is still over the truck. At 3 s it is 1.39 m long, 2.02 m high and 0.20 m wide, the median 0.05 m above the roof. A column on 49 of the 51 frames. Laid on the bridge, that cloud is 7.5 m long and 0.97 m high at 0.5 s, and 7.0 m long and 1.00 m high at 3 s. The median is 10.2 m along the span and 2.5 m across at 0.5 s, and 10.6 m along and 2.1 m across at 3 s, past the side of the deck. 54 points sit in the scar at 0.5 s and 48 at 3 s. A low sheet on 4 of the 51 frames. From the chase camera that sideways step lies nearly along the line of sight, so the mark looks seated. The scar count is the one that shows it has left.
+
+Copies are separate puffs of the depth 0.60 sheet, each with its own 180 points and its own 10 replacements. A puff of this sheet settles 8.5 m along the span and 1.4 m across. The seat is that shift, one fixed move for the whole picture, and it puts the settled median on the puff's station and on the centre line of the deck. New points are still born on the birth sheet, about 8.5 m from the puff they belong to, so a few dots speckle past the band.
+
+Three puffs stacked 1.0 m apart are a column on every frame from 0.5 s on. At 0.5 s the spread is 1.26 m, the body 0.94 m long, 2.38 m high and 0.12 m wide, 540 points. The median is inside, 0.38 m under the roof. At 3 s the spread is 1.38 m, the body 0.84 m long and 2.48 m high, the median 0.40 m under the roof. Three puffs stacked 2.2 m apart are a column on every one of those frames too. At 0.5 s the body is 0.94 m long and 4.54 m high, spread 2.32 m. At 3 s it is 0.84 m long and 4.65 m high, spread 2.46 m. The median is the middle puff, still inside the box, and the top puff stands clear of the roof. The three lobes read as one plume.
+
+Five puffs, stations 6 m apart, are a low sheet on every frame from 0.5 s on. At 0.5 s the body is 24.3 m long, 0.61 m high and 2.1 m wide, 849 of 900 points in the scar. At 3 s it is 24.1 m long, 0.60 m high and 2.0 m wide, 849 still in the scar. The median is on the centre of the deck, 0.64 m above it. Gaps remain between the five knots.
+
+Eight puffs, stations 3.6 m apart, meet. At 0.5 s the body is 25.3 m long, 0.60 m high and 2.1 m wide, 1370 of 1440 points in the scar. At 3 s it is 25.2 m long, 0.59 m high and 2.0 m wide, 1361 in the scar. The median is 1.2 m along the span, on the centre line, 0.64 m above the deck. A low sheet on all 51 frames. Drawn as discs of 1.6 m at opacity 0.28, the same points join into one bank along the scar. A mesh of those points, a face kept only when every edge is shorter than 2 m, adds a faint skin. The camera is 14° above the deck, so a sheet lying flat is seen nearly edge on, and the skin stays faint. The discs are the drawing that reads as one body.
+
+The 1.0 m stack and the eight-puff row can share one picture when the stack is placed on the truck and the row is placed on the bridge. At 40 m, at 0.5 s and at 3 s, the truck is that 2.4 m column with its median inside, and the bridge is the 25 m sheet, 0.6 m high, median on the deck. A column on all 51 frames, and a low sheet on all 51. 1980 points are drawn.
+
+The larger truck smoke is the stack. A metre between the three puffs fills the box and stays a column for the whole three seconds. At 2.2 m the column is about 4.6 m high and the median is still the middle puff, inside the box. Depth 0.80 does make a single puff taller, median just above the roof, and that same puff leaves the side of the bridge deck. The larger bridge smoke is the eight seated puffs, drawn with the soft marks. One puff can be stretched by replacing 24 points, out to about 12 m, and it stays a low sheet on every frame. Replacing 48 reaches about 22 m. That one overruns the deck, hangs past one end of the scar, and rises above 1 m on 12 of the frames.
