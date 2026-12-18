@@ -86,8 +86,8 @@ Depth 1 is the rim along the same direction as test 1.
 
 Two of these belong on a target.
 
-- **01** pulls together and stays. Every point is still there at step 18, in one spot. On the bridge the 30 m fill becomes a point on the deck. On the truck it becomes a point in the box. This is a hit settling to a dot.
-- **04** still occupies the span while it dies. At half gone, the truck cloud is about the size of the truck, and the bridge cloud is still about as long as the deck. It has risen to 8 m, so it is a burst standing on the span.
+- **01** pulls together and stays. Every point is still there at step 18, in one spot. On the bridge the 30 m fill becomes a point. On the truck it becomes a point in the box. This is a hit settling to a dot. Where that dot sits, from 40 m and from 15 m, is measured later in this file.
+- **04** still occupies the span while it dies. At half gone the bridge cloud is still about as long as the deck, and it has risen to 8.4 m. Most of those points are below the deck. Bringing that burst down is measured later in this file.
 
 **02** is the first shape with a direction. The ring becomes an arc, the arc leaves the deck, and what remains is a 7 m patch. **03** and **05** throw the points clear of both targets. **05** has done that by step 8. **06** stays small on the truck. On the bridge it becomes a hook that climbs off the deck.
 
@@ -164,9 +164,69 @@ The earlier pictures put the camera 40 m from the target. This one uses the chas
 
 The bow is 35.3 m by 4.7 m and meets the truck. The fork is 15 m. From this seat the bow lies along the line of sight, so the side-view arc stacks into a column. The knot is the dark ball over the drone. The arm runs from that ball to the truck box. The fork is a short string of dots rising off the truck.
 
-## Still open
+## Julia set 01, the dot
 
-- Bring the burst of Julia set 04 down onto the deck. At half gone it is 8.4 m high.
-- Use Julia set 01 as the dot a truck hit settles to, seen from 15 m as well as from 40 m.
+Script: `python/mandel3d_julia_dot.py`. Pictures: `mandel3d_julia_dot_01.gif` to `_06.gif`.
+
+The set is Julia set 01 from the six above. `c1 = 0`, depth 0.60, a ball of radius 0.45 centred at 0. Rim 0.635, `c ≈ (0, 0.315, 0.215)`. The fit is the one from that test. No axis of the ball is thin (half-widths 0.330, 0.318, 0.315), so each axis fills its box. On the truck the sheet stands up in the 6 × 2 × 2.5 m box. On the bridge it lies across the scar, 30 m by 4 m by 3 m, centred 0.23 m above the deck. All 180 points stay through step 18. Truck spread goes from 3.1 m to 0. Bridge length goes from 30 m to 0.
+
+Spread is the radius that holds 90% of the points. Bridge length and height are the 5th-to-95th percentile. The median is the median of the points still drawn. Inside means the median is in the truck box, or in the scar that stands on the deck, from the deck top up to 3 m.
+
+The truck spread first drops under 1 m at step 3, and under 0.5 m at step 5. The bridge length first drops under 2 m at step 6. Those three steps are the same on every picture, since only the camera changes.
+
+| Step | Truck spread | Bridge | From the truck centre | From where the fill began |
+|---|---|---|---|---|
+| 1 | 3.1 m | 30 m long, 3.0 m high | 0.09 m, inside | 0.42 m, 0.19 m above the deck, inside |
+| 2 | 1.3 m | 12 m long, 1.1 m high | 1.29 m, outside | 1.99 m, 1.74 m above the deck, inside |
+| 3 | 0.7 m | 6 m long, 0.9 m high | 1.49 m, inside | 3.32 m, 1.63 m above the deck, inside |
+| 5 | 0.3 m | 3 m long, 0.4 m high | 1.23 m, inside | 2.08 m, 1.56 m above the deck, inside |
+| 6 | 0.2 m | 1.7 m long, 0.3 m high | 1.34 m, inside | 2.61 m, 1.60 m above the deck, inside |
+| 18 | 0.0 m | 0 m long | 1.29 m, inside | 2.49 m, 1.53 m above the deck, inside |
+
+At step 2 the truck median is outside, 0.01 m past the near side. The cloud is still 1.3 m across. From step 3 it stays inside. At step 18 the dot is 0.31 m along the truck, 0.90 m above the centre and 0.87 m toward the near side. That is 1.29 m from the centre, 0.13 m in from the side and 0.35 m under the roof.
+
+On the bridge the median never leaves the scar. The farthest it sits is 3.32 m, at step 3, still inside. It settles 1.56 m along the span, 1.44 m across the deck and 1.53 m above the deck, 2.49 m from the point where the fill began. The start is 3 m tall and centred on the deck, so the first frame hangs below the deck as well as above it. What remains is a point in the scar, 1.5 m above the deck.
+
+| GIF | Frame | Life | Where the median ends |
+|---|---|---|---|
+| 01 | Truck from 40 m | 1.5 s, the full shrink | step 18, 1.29 m from the centre, inside |
+| 02 | The same truck from 15 m | 1.5 s | step 18, 1.29 m from the centre, inside |
+| 03 | Bridge from 40 m | 1.5 s | step 18, 2.49 m from where the fill began, inside |
+| 04 | Truck from 15 m | 0.5 s, the gap before the next shot | step 18, 1.29 m from the centre, inside |
+| 05 | Truck and bridge from 40 m | 1.5 s | both of the step 18 distances |
+| 06 | Truck from 15 m, held | to step 5, then that frame for 0.5 s | step 5, 1.23 m from the centre, inside. Spread 0.3 m |
+
+From 40 m the truck dot is a speck in the box. From 15 m it is a dot in the upper part of the box, off the centre and in from the near side. The bridge fill can be seen collapsing onto the span, 30 m down to that point 1.5 m above the deck. In 0.5 s the same shrink finishes before the next shot. Held at step 5, the mark is a patch 0.3 m across, already inside the box. The steps after that only pull the patch into the dot.
+
+The settled dot stays in the truck and in the scar. It is a hit on the target, 1.29 m from the centre of the truck and 1.5 m above the deck.
+
+## Julia set 04, brought down
+
+Script: `python/mandel3d_julia_burst.py`. Pictures: `mandel3d_julia_burst_01.gif` to `_06.gif`.
+
+The set is Julia set 04 from the six above. `c1 = −0.125`, depth 0.99, a ball of radius 0.50 centred at 0. Rim 0.880, `c ≈ (−0.125, 0.719, 0.492)`. The fit is the one from that test. No axis of the ball is thin (half-widths 0.372, 0.348, 0.335). Half the points are gone at step 14, with 89 still drawn. 72 are still there at step 18.
+
+Left raw, the bridge body at step 14 is 26.2 m long, 8.4 m high and 12.6 m wide. The median is 0.20 m below the deck, 3.4 m along the span and 4.8 m off the side. 60 of the 89 points are below the deck, and 4 sit in the scar. The tallest body is step 8, 65 m long and 19.4 m high. The widest is step 11, 21.3 m across a deck that is 4 m wide. The truck at step 14 is 7.9 m high, spread 6.2 m. 3 of the 89 points are in the box, and the median is 3.11 m from the centre.
+
+The seated pictures keep the length. One scale for the whole life brings the tallest step down until its 5th-to-95th height fills the 3 m scar, and each step's 5th percentile stands on the deck. That scale is 0.154, so a rise stays a rise and step 14 is 1.3 m high. The deck pictures do the same across the road. The widest step fills the 4 m deck, scale 0.188, and each step is centred on the deck. One point in twenty stays below the deck, the tail under the 5th percentile. The box picture seats the truck the same way, on all three axes, into the 6 × 2 × 2.5 m box.
+
+Height alone leaves the burst off the deck. At step 14 it is 26.2 m long and 1.3 m high, and still 12.6 m wide. 6 of the 89 points are in the scar. The median is 4.8 m off the side.
+
+Height and width together put it on the deck. At step 14 the bridge is 26.2 m long, 1.3 m high and 2.4 m wide. 75 of the 89 points are in the scar. The median is 0.22 m above the deck, 3.4 m along the span and 0.4 m across. The truck seat puts 81 of the 89 points in the box: spread 1.5 m, 1.8 m long, 1.5 m high, 0.9 m wide, the median 0.44 m from the centre.
+
+The length is free, so the cloud still walks. At step 3 the median is 19.5 m along, off the right-hand end, and the body is 12 m long. At step 9 it is 85 m long, median 18 m along. At step 14 it is back on the scar. At step 15 the median is 17.6 m along again. At step 18 it is 20.2 m along, and 13 of the 72 points are still in the scar.
+
+| GIF | Frame | Life | At half gone, step 14 |
+|---|---|---|---|
+| 01 | Bridge from 40 m, raw | 1.5 s | 26.2 m by 12.6 m by 8.4 m. 4 of 89 in the scar. Median 0.20 m below the deck. |
+| 02 | Truck from 15 m, raw | 1.5 s | spread 6.2 m, 7.9 m high. 3 of 89 in the box. Median 3.11 m outside. |
+| 03 | Bridge from 40 m, height down | 1.5 s | 26.2 m by 12.6 m by 1.3 m. 6 of 89 in the scar. |
+| 04 | Bridge from 40 m, on the deck | 1.5 s | 26.2 m by 2.4 m by 1.3 m. 75 of 89 in the scar. Median 0.22 m above the deck. |
+| 05 | Truck and bridge from 40 m, seated | 1.5 s | truck 81 of 89 in the box, median 0.44 m inside. Bridge as 04. |
+| 06 | The deck bridge, held | to step 14, then that frame for 0.5 s | the same cloud as 04 |
+
+The half-gone cloud can sit on the deck and still cover 26 m of the span, 1.3 m high. Bringing the height down is not enough: the width has to come in too. Held at step 14, that is a mark on the scar. The next step carries it off the end.
+
+## Still open
 
 Smoke that hangs, the third experiment above, has not been run.
