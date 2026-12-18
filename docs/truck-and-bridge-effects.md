@@ -1,6 +1,6 @@
 # Hits on trucks and bridges
 
-Notes for the next course of Liepa Drone. The five posts and the gate course are finished work. This file is the later search for blasts, smoke and the air around a missile, and the two tests already run. It is not a post yet.
+Notes for the next course of Liepa Drone. The five posts and the gate course are finished work. This file is the later search for blasts, smoke and the air around a missile, and the tests already run. It is not a post yet.
 
 The game code is in `liepa-drone`. These pictures stay in this repository. Each script stands alone. The settings are at the top, in capitals. Pictures go to `python/output/`.
 
@@ -17,7 +17,7 @@ The player aims with taps, so each picture has to answer a question before that 
 - Did it hit the truck?
 - Did it mark the span?
 
-The camera in the pictures is the chase camera's vertical field, 60°, set 14° above the look point, in a 16:9 frame of 640 × 360. "From 40 m" means 40 m from the look point. From 15 m the same truck fills more of the frame. The chase camera in the game sits 6.5 m behind the drone and 1.9 m above it. These pictures put the camera at the stated distance from the target, not behind a drone.
+The camera in the pictures is the chase camera's vertical field, 60°, set 14° above the look point, in a 16:9 frame of 640 × 360. "From 40 m" means 40 m from the look point. From 15 m the same truck fills more of the frame. The chase camera in the game sits 6.5 m behind the drone and 1.9 m above it. The pictures through test 4 put the camera at the stated distance from the target. The last picture sits in that chase seat.
 
 Water hits in the gate course are blue, green and white. Fire targets are red and yellow. These tests use a dry palette, heat white through sand into grey: `#fff6ea`, `#f0d2a4`, `#d4924a`, `#8a6a48`, `#4a4038`. The sky is `#3e4e64`.
 
@@ -34,7 +34,7 @@ a, b, z = (a*a - b*b - z*z + c1,
 
 ## What was going to be tested
 
-Three experiments, in this order. The first has been run. The second and the third have not, except for what the Julia sets already showed.
+Three experiments, in this order. The first two have been run. The third has not. The missile arc reads as a strike, and the pictures after test 3 search for that strike.
 
 1. **One death, two layouts.** The same cloud just outside the rim, laid as a truck and as a band on a deck. Does one read as a truck hit and the other as a span hit?
 2. **The missile.** A short-lived shape at the drone (the launch), a line along the shot (the trail), and a small mark where a miss meets the ground or the deck.
@@ -91,24 +91,80 @@ Two of these belong on a target.
 
 **02** is the first shape with a direction. The ring becomes an arc, the arc leaves the deck, and what remains is a 7 m patch. **03** and **05** throw the points clear of both targets. **05** has done that by step 8. **06** stays small on the truck. On the bridge it becomes a hook that climbs off the deck.
 
-## What the next experiment is
+## Test 3. The missile trail
 
-The missile trail, from the ring of `mandel3d_julia_02.gif`.
+Script: `python/mandel3d_missile.py`. Pictures: `mandel3d_missile_01.gif` to `_06.gif`.
 
-The question: if that arc is laid along a shot, and the animation stops while the arc is still along the line of fire, does it read as a trail? The same ring, cut off early and drawn small at the drone, is the launch. The same arc, cut off on the ground, is a miss. A miss has to stay smaller and shorter than a hit on the truck.
+Same `c` as Julia set 02: `c1 = 0`, depth 0.99, ring of radius 0.45 centred at 0. Measured `c ≈ (0, 0.519, 0.355)`, rim 0.635. The camera is 40 m from the middle of the shot, 14° up, 60° vertical field, 640 × 360.
 
-Keep this `c`: `c1 = 0`, depth 0.99, ring of radius 0.45 centred at 0. Frame it from 40 m, with the chase field of 60°. Put a drone-sized mark at one end of a shot about 40 m long, and the 6 m truck at the other. Six animations:
+The ring opens into an arc. One frame is fixed on the longest thin arc, so a later swing stays a swing. A step is thin when its own width is under a fifth of its length and at least 95% of the points are still finite. Those steps are 4, 5, 6 and 7. The longest is step 7. It is scaled to 36 m, tail at 1 m, tip at 37 m, so the tip meets the nose of the truck at 40 m. The lowest point of that step sits 0.5 m above the road, and the shot line is at 2.5 m.
 
-1. The arc alone, along the shot, stopped at the step where it is longest and still inside the 40 m path.
-2. The same arc played two steps further, so the swing that leaves the path is visible, as the limit.
-3. A launch: the first steps of the same ring, a cone or a short arc about 2 m long at the start of the shot, gone inside 0.3 s.
-4. A trail: points born at the missile end and dying as the arc grows, so the line has a length.
-5. A miss: the short arc lying on the ground, gone inside 0.4 s, drawn next to the truck so the two sizes can be compared.
-6. Launch, trail and truck together in one frame.
+A step is inside the path while the 5th-to-95th percentile along the shot stays in 0 to 40 m, and the 95th percentile of the distance to the shot line stays within 6 m. Length and width below are the 5th-to-95th percentile on the cloud's own axes. A jump is the largest move of one point in one step, as a share of the 640 px width. Squaring sends a point and its opposite to the same place, so after step 1 the 180 starts are 90 positions drawn twice. The counts here still say 180.
 
-Print, for each GIF, the step where the arc leaves the 40 m path, the length and the width of the arc while it is still inside the path, and the largest jump of any point in one step as a share of the picture width. A trail that jumps far off the flight line cannot be used to correct the next tap.
+| Step | On the path | Length | Width | Points | Jump |
+|---|---|---|---|---|---|
+| 0 | outside | 16.4 m | 16.4 m | 180 | |
+| 1 | outside | 7.5 m | 7.4 m | 180 | 0.20 |
+| 2 | outside | 9.0 m | 2.3 m | 180 | 0.14 |
+| 3 | outside | 13.1 m | 2.7 m | 180 | 0.18 |
+| 4 | inside | 10.8 m | 1.4 m | 180 | 0.24 |
+| 5 | outside | 13.3 m | 1.9 m | 180 | 0.20 |
+| 6 | outside | 22.9 m | 4.1 m | 180 | 0.29 |
+| 7 | inside | 34.4 m | 3.9 m | 180 | 0.65 |
+| 8 | outside | 66.3 m | 16.7 m | 180 | 0.35 |
+| 9 | outside | 75.3 m | 18.4 m | 156 | 0.64 |
 
-After that, two smaller questions are open, and they can wait:
+Steps 5 and 6 are thin arcs and still outside the 6 m corridor. Step 7 is the longest body that sits inside it. The arc leaves at step 8, swinging up to 66 m by 17 m. Step 17 comes back inside, at 3.9 m by 2.1 m, with 114 points left. The leave step is still 8. From step 10 the jumps pass the width of the picture: 1.70 at step 10, 1.98 at step 13.
+
+| GIF | What is drawn | Life | Inside | Largest jump |
+|---|---|---|---|---|
+| 01 | The arc, stopped at step 7 | 0.84 s | leaves at step 8, 34.4 m by 3.9 m | 0.65, step 6 to 7 |
+| 02 | The same arc through step 9 | 0.98 s | leaves at step 8, 34.4 m by 3.9 m | 0.65, step 6 to 7 |
+| 03 | Launch, the first four steps, scaled so step 3 is 2 m | 0.28 s | stays inside, 2.5 m by 2.5 m | 0.03, step 2 to 3 |
+| 04 | Trail, the last 20 m at the missile end | 0.84 s | leaves at step 8, 34.4 m by 3.9 m | 0.53, step 6 to 7 |
+| 05 | Miss, steps 2 to 6, 1.5 m long, flat on the ground beside the truck | 0.35 s | stays inside, 1.5 m by 0.3 m | 0.02, step 3 to 4 |
+| 06 | Launch, trail and truck in one frame | 0.84 s | leaves at step 8, 34.4 m by 3.9 m | 0.53, step 6 to 7 |
+
+At step 7 the 20 m trail window is 19.0 m by 1.3 m, 40 points. Cutting the line to that window leaves the jump at 0.53. GIF 02 plays the swing off the path. That swing, step 7 to 8, moves a point by 0.35 of the width. The larger jump is still the one that lands on the bow, step 6 to 7, at 0.65. Step 8 to 9 is 0.64.
+
+The launch and the miss do the job they were given. The launch is gone in 0.28 s and stays inside the path. The miss is 1.5 m by 0.3 m, shorter than the truck, on the ground 2.5 m short of the nose, gone in 0.35 s, jump 0.02.
+
+The arc along the shot reads as a bow. The step that puts it on the path jumps 0.65 of the picture width, so the player cannot follow a point from one tap to the next. A trail for aiming has to be built some other way. The bow itself is a strike: show step 7, and leave out the steps that get there.
+
+A first render drew the missile head at 2.2 times the droplet and used a 1.5 m droplet. That covered the truck, and the 2 m launch and the 1.5 m miss became balls. The GIFs in `python/output/` use a 1 m droplet, smaller on a short shape, and one mark where two points land on the same pixel.
+
+## Test 4. Six drawings of the strike
+
+Script: `python/mandel3d_thunder.py`. Pictures: `mandel3d_thunder_01.gif` to `_06.gif`.
+
+Every picture is step 7 only, in the same fit as test 3. No later step is played, so the jump is 0.00 on all six. One copy of each doubled point is kept: 90 points. 60 of them sit before 9 m along the shot. That crowd is the knot, at the drone. The other 30 are the arm, 26.9 m by 2.9 m, and the tail of the arm is 9 m from the drone. The arm is one hairpin. The outbound half and the return half lie on top of each other.
+
+The fork is a construction. The return half, within 16 m of the tip, is rotated 52° about the tip, the sign that lifts it. That tongue is 15 m, 8 points.
+
+Pictures 01 to 05 are held for 0.42 s. Picture 06 fades for 0.49 s. Both are inside the 0.5 s before the next shot.
+
+| GIF | Drawing | Size | What it shows |
+|---|---|---|---|
+| 01 | The whole bow, held | 34.2 m by 3.7 m, 90 points, meets the truck | The knot joins the bolt to the drone. It also reads as the clump at the head of the old trail. |
+| 02 | The arm alone | 26.9 m by 2.9 m, 30 points, meets the truck | The line is the bolt. It starts 9 m from the drone. |
+| 03 | That arm, every point white | 26.9 m by 2.9 m, 30 points, meets the truck | The bright bolt into the truck. |
+| 04 | A fork off the strike | 26.6 m by 8.9 m, 38 points, fork 15 m, meets the truck | The return half peeled up off the truck. This is the thunder. |
+| 05 | The arm stood on the truck roof, tail in the sky | 26.9 m by 2.9 m, top at 30 m | A sky strike. 20 of the 30 points stay in the 40 m frame. The drone is unused. |
+| 06 | The white arm fading where it stands | 26.9 m by 2.9 m, 30 points, meets the truck | White, then ash, then gone, in 0.49 s. |
+
+The strike to take into the game is the white arm, the 15 m fork, fading where it stands. The knot of 01 is what ties that bolt to the drone, and it is also what makes the shape look like a trail head. The arm alone leaves a 9 m gap at the drone. The sky bolt of 05 reads as thunder and does not come from the drone.
+
+## The bow and the fork, from the drone
+
+Script: `python/mandel3d_thunder_drone.py`. Picture: `mandel3d_thunder_drone.gif`.
+
+This is thunder 01 and thunder 04 in one frame: the 90 points of the bow, plus the same 8-point fork. Nothing moves. Held 0.42 s. Jump 0.00.
+
+The earlier pictures put the camera 40 m from the target. This one uses the chase seat from the game: 6.5 m behind the drone and 1.9 m above it, looking at the truck, same 60° field and 640 × 360 frame. The truck box is drawn after the bolt, so the wire shows through the flash.
+
+The bow is 35.3 m by 4.7 m and meets the truck. The fork is 15 m. From this seat the bow lies along the line of sight, so the side-view arc stacks into a column. The knot is the dark ball over the drone. The arm runs from that ball to the truck box. The fork is a short string of dots rising off the truck.
+
+## Still open
 
 - Bring the burst of Julia set 04 down onto the deck. At half gone it is 8.4 m high.
 - Use Julia set 01 as the dot a truck hit settles to, seen from 15 m as well as from 40 m.
